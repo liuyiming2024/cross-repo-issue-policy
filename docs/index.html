@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨代码库问题规范处理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#e2e8f0;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:23px;margin:0 0 6px;color:#7dd3fc}
+.sub{color:#94a3b8;font-size:13px;margin-bottom:22px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 10px;color:#fbbf24}
+ul{padding-left:20px;margin:6px 0}li{margin:5px 0;font-size:14px}
+code{background:#0f172a;padding:2px 6px;border-radius:4px;color:#86efac;font-size:13px}
+.bad{color:#fca5a5}.good{color:#86efac}
+.flow{background:#0f172a;border-left:3px solid #38bdf8;padding:12px 14px;font-size:13px;color:#cbd5e1;white-space:pre-wrap;border-radius:0 8px 8px 0}
+footer{color:#64748b;font-size:12px;text-align:center;margin-top:24px}
+a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>跨代码库问题规范处理</h1>
+  <div class="sub">v1.0 · 唯一操作仓库：cross-repo-issue-policy · GitHub Pages 部署</div>
+
+  <div class="card">
+    <h2>01 · 隔离红线</h2>
+    <ul>
+      <li class="good">仅本仓库内创建 Issue / 文件 / Pages 资源</li>
+      <li class="bad">禁止访问、克隆、读取、推送其他任何代码库</li>
+      <li class="bad">禁止跨库 webhook、submodule、跨库令牌</li>
+      <li>外部项目只允许以<span class="good">公开链接</span>形式引用</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>02 · 问题登记四段式</h2>
+    <ul>
+      <li>关联对象：名称 + 公开链接（仅链接，不访问）</li>
+      <li>问题分类：行为参考 / 兼容性 / 文档引用 / 规范协调</li>
+      <li>现象与期望：可复现描述 + 期望结果</li>
+      <li>隔离声明：确认未访问该代码库任何内容</li>
+    </ul>
+    <div style="font-size:13px;color:#94a3b8">模板：<code>.github/ISSUE_TEMPLATE/cross-repo-issue.md</code></div>
+  </div>
+
+  <div class="card">
+    <h2>03 · 处理流程</h2>
+    <div class="flow">登记 → 打标签 → 隔离核查 → 本仓库内给出规范结论
+     → 仅以公开链接引用外部信息 → 关闭并归档
+
+核查不通过：立即关闭 Issue + 撤销凭证 + 记录审计说明</div>
+  </div>
+
+  <div class="card">
+    <h2>04 · Pages 配置</h2>
+    <ul>
+      <li>Source：<code>Deploy from a branch</code></li>
+      <li>Branch：<code>main</code>　Folder：<code>/docs</code></li>
+      <li>纯静态、零外部依赖、零跨库资源</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>05 · 合规清单</h2>
+    <ul>
+      <li>凭证权限已收敛，用后即撤销</li>
+      <li>无跨库 webhook / submodule / 跨库令牌</li>
+      <li>Issue 均含隔离声明</li>
+      <li>Pages 源确认为本仓库 <code>main</code> / <code>/docs</code></li>
+    </ul>
+  </div>
+
+  <footer>本页由本仓库 <code>/docs</code> 部署 · 不引用任何其他代码库资源</footer>
+</div>
+</body>
+</html>
